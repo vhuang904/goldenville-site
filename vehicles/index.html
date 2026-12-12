@@ -7,11 +7,11 @@
 <meta name="description" content="Goldenville Vehicles is Davao’s EV-savvy dealer: EV import, maintenance, repair, and full-body vehicle wrap &amp; window tint.">
 <link rel="preload" href="../fonts/Archivo-normal-latin.e3a28ead.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/IBMPlexSans-normal-latin.e2291e84.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" imagesrcset="../img/vehicles-showroom-480.522f7441.avif 480w, ../img/vehicles-showroom-800.e317f0d9.avif 800w, ../img/vehicles-showroom-1280.d1ac8ae5.avif 1280w" imagesizes="(min-width:1440px) 648px, (min-width:1024px) calc(50vw - 72px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)" fetchpriority="high">
 <link rel="stylesheet" href="../fonts.2ae8121b.css">
-<link rel="stylesheet" href="../style.72fc45d8.css">
+<link rel="stylesheet" href="../style.2798dd4f.css">
 <link rel="canonical" href="https://goldenville.ph/vehicles/">
-<link rel="preload" as="image" type="image/webp" href="scrub-a1/f000.webp" fetchpriority="high">
-<script>document.documentElement.classList.remove('no-js');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('scrub-live');</script>
+<script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,142 +51,11 @@
     <li><a href="../vehicles/financing-insurance/">Financing &amp; Insurance</a></li>
   </ul>
 </nav>
-<section class="scrub" id="scrub" aria-label="Goldenville Vehicles introduction" data-frames="245" data-w="1280" data-h="620" data-base="scrub-a1/f">
-  <a class="scrub-skip" href="#services">Skip intro animation</a>
-  <div class="scrub-stage">
-    <div class="scrub-media">
-      <img class="scrub-poster" src="scrub-a1/f000.webp" width="1280" height="620" alt="A white electric SUV at night with its front light signature lit" fetchpriority="high">
-      <canvas class="scrub-canvas" aria-hidden="true"></canvas>
-      <div class="scrub-scrim" aria-hidden="true"></div>
-    </div>
-    <div class="scrub-beats">
-      <div class="beat">
-        <p class="kicker">Davao City</p>
-        <h1>Goldenville Vehicles</h1>
-        <p>Davao’s EV-savvy dealer.</p>
-      </div>
-      <div class="beat">
-        <p class="kicker">The lineup</p>
-        <h2>Electric, hybrid &amp; diesel</h2>
-        <p>Browse the models at our Davao showroom, and ask about availability.</p>
-      </div>
-      <div class="beat">
-        <p class="kicker">Around your car</p>
-        <h2>Financing, charging &amp; service</h2>
-        <p>Financing and insurance, EV charging, and repair &amp; maintenance for electric, gas, or diesel vehicles.</p>
-      </div>
-      <div class="beat">
-        <p class="kicker">Come visit</p>
-        <h2>Explore the models</h2>
-        <p>See them in person at C.P. Garcia Highway, Ma-a Diversion Road, Davao City.</p>
-        <div class="btn-row">
-          <a class="btn" href="../vehicles/models/">Explore models</a>
-          <a class="btn ghost" href="#location">Visit the showroom</a>
-        </div>
-      </div>
-    </div>
-    <div class="scrub-progress" aria-hidden="true"><span></span></div>
-    <div class="scrub-hint" aria-hidden="true">Scroll</div>
-  </div>
-</section>
-<script>
-(function(){
-  var root=document.documentElement;
-  if(!root.classList.contains('scrub-live')) return;
-  var sec=document.getElementById('scrub'); if(!sec) return;
-  var canvas=sec.querySelector('.scrub-canvas'), ctx=canvas.getContext('2d',{alpha:false});
-  var beats=[].slice.call(sec.querySelectorAll('.beat')), bar=sec.querySelector('.scrub-progress span'), hint=sec.querySelector('.scrub-hint');
-  var head=document.querySelector('.masthead'), stage=sec.querySelector('.scrub-stage'), media=sec.querySelector('.scrub-media');
-  var N=+sec.getAttribute('data-frames'), FW=+sec.getAttribute('data-w'), FH=+sec.getAttribute('data-h'), base=sec.getAttribute('data-base');
-  var conn=navigator.connection||{}, mem=navigator.deviceMemory||8;
-  var narrow=window.matchMedia('(max-width:767px)').matches;
-  var stride=(conn.saveData||mem<=2)?3:((narrow||mem<=4)?2:1);   /* phones / low memory / Save-Data load every 2nd (3rd) frame */
-  var CUTS=[50,102,176];                                          /* first frame of each new shot: only these get a short dissolve */
-  var FOCUS=[[0,.5],[49,.5],[50,.43],[101,.43],[102,.5],[175,.5],[176,.6],[244,.72]]; /* car centre x per frame, for narrow (phone) crops */
-  var imgs=new Array(N), ready=0, cur=0, target=0, raf=0, cw=0, ch=0, dpr=1, key='', dir=1;
-  function frameName(i){ return base+('00'+i).slice(-3)+'.webp'; }
-  function focus(p){ for(var k=1;k<FOCUS.length;k++){ if(p<=FOCUS[k][0]){ var a=FOCUS[k-1],b=FOCUS[k],t=(p-a[0])/Math.max(1e-6,b[0]-a[0]); return a[1]+(b[1]-a[1])*t; } } return FOCUS[FOCUS.length-1][1]; }
-  function setHeader(){ root.style.setProperty('--hh',(head?head.getBoundingClientRect().height:0)+'px'); }
-  function resize(){
-    setHeader(); dpr=Math.min(window.devicePixelRatio||1,2);
-    var r=media.getBoundingClientRect(); cw=Math.max(2,Math.round(r.width*dpr)); ch=Math.max(2,Math.round(r.height*dpr));
-    if(cw>1920){ ch=Math.round(ch*1920/cw); cw=1920; }
-    canvas.width=cw; canvas.height=ch; key=''; draw();
-  }
-  function ok(im){ return im&&im.complete&&im.naturalWidth; }
-  function nearest(i){            /* nearest loaded frame, never crossing a cut when avoidable */
-    i=Math.max(0,Math.min(N-1,i)); if(ok(imgs[i])) return i;
-    for(var d=1;d<N;d++){ if(ok(imgs[i-d])) return i-d; if(ok(imgs[i+d])) return i+d; }
-    return -1;
-  }
-  function blit(i,alpha){
-    var im=imgs[i], s=Math.max(cw/FW,ch/FH), sw=cw/s, sh=ch/s, fx=focus(i);
-    var sx=Math.min(FW-sw,Math.max(0,fx*FW-sw/2)), sy=(FH-sh)/2;
-    ctx.globalAlpha=alpha; ctx.drawImage(im,sx,sy,sw,sh,0,0,cw,ch); ctx.globalAlpha=1;
-  }
-  function snap(p){ return Math.round(p/stride)*stride; }
-  function draw(){
-    var pos=Math.min(N-1,Math.max(0,cur)), W2=2, a=-1, b=-1, t=1;
-    for(var c=0;c<CUTS.length;c++){ var cut=CUTS[c];
-      if(pos>cut-W2&&pos<cut+W2){   /* short dissolve across a cut: old shot holds its last frame, new shot its first */
-        a=nearest(snap(Math.min(pos,cut-stride))); b=nearest(snap(Math.max(pos,cut)));
-        t=(pos-(cut-W2))/(2*W2); t=t*t*(3-2*t); break; }
-    }
-    if(a<0){ a=nearest(snap(pos)); b=-1; }
-    if(a<0) return;
-    var k=a+'|'+b+'|'+t.toFixed(2)+'|'+cw+'|'+ch; if(k===key) return; key=k;
-    blit(a,1); if(b>=0&&b!==a) blit(b,t);
-    canvas.classList.add('is-ready');
-    var nx=nearest(snap(pos)+dir*stride*2); if(imgs[nx]&&imgs[nx].decode) imgs[nx].decode().catch(function(){});  /* pre-decode what is coming */
-  }
-  function progress(){
-    var r=sec.getBoundingClientRect(), run=sec.offsetHeight-stage.offsetHeight, hh=head?head.getBoundingClientRect().height:0;
-    return run>0?Math.min(1,Math.max(0,(hh-r.top)/run)):0;
-  }
-  var WIN=[[0,.24],[.27,.49],[.51,.75],[.79,1.01]], FADE=.035;
-  function beatsAt(p){
-    for(var i=0;i<beats.length;i++){
-      var o=1; if(i>0) o=Math.min(o,(p-WIN[i][0])/FADE); if(i<beats.length-1) o=Math.min(o,(WIN[i][1]-p)/FADE);
-      o=Math.max(0,Math.min(1,o)); var el=beats[i];
-      el.style.opacity=o.toFixed(3); el.style.transform='translateY('+((1-o)*18).toFixed(1)+'px)'; el.classList.toggle('is-on',o>0.05);
-    }
-  }
-  function tick(){
-    raf=0; var d=target-cur; if(Math.abs(d)<0.05){ cur=target; } else { cur+=d*0.2; }
-    draw(); if(cur!==target) raf=requestAnimationFrame(tick);
-  }
-  function onScroll(){
-    var p=progress(), nt=p*(N-1); if(nt!==target){ dir=nt>target?1:-1; } target=nt;
-    if(bar) bar.style.transform='scaleX('+p.toFixed(4)+')';
-    if(hint) hint.classList.toggle('is-gone',p>0.02);
-    beatsAt(p); if(!raf) raf=requestAnimationFrame(tick);
-  }
-  /* loading: frame 0 is already on screen as the poster image; then coarse -> fine passes in the background */
-  var order=[], seen={}; function add(i){ if(i<N&&!seen[i]){ seen[i]=1; order.push(i); } }
-  var i; for(i=0;i<N;i+=stride*8) add(i); add(N-1);
-  for(i=0;i<N;i+=stride*3) add(i); add(N-1);
-  for(i=0;i<N;i+=stride) add(i); add(N-1);
-  for(var c2=0;c2<CUTS.length;c2++){ add(CUTS[c2]); }
-  var qi=0, active=0, LIM=4;
-  function pump(){
-    while(active<LIM&&qi<order.length){
-      (function(i){ var im=new Image(); im.decoding='async'; active++;
-        im.onload=im.onerror=function(){ active--; ready++; key=''; if(Math.abs(i-cur)<=stride*2) draw(); pump(); };
-        imgs[i]=im; im.src=frameName(i); })(order[qi++]);
-    }
-  }
-  window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',function(){ resize(); onScroll(); });
-  if(window.ResizeObserver&&head) new ResizeObserver(setHeader).observe(head);
-  resize(); onScroll(); pump();
-  window.__scrub={snap:function(){ cur=target; key=''; draw(); },frames:function(){return N;},loaded:function(){return ready;},stride:stride,pos:function(){return cur;}};
-})();
-</script>
 <section class="page-head">
   <div class="wrap grid-2">
     <div>
       <p class="page-kicker"><span class="biz-bar bar-veh" aria-hidden="true"></span>Goldenville Vehicles</p>
-      <h2 class="page-title">Vehicles</h2>
+      <h1 class="page-title">Vehicles</h1>
       <p class="lead">Goldenville Vehicles is Davao’s EV-savvy dealer.</p>
       <p>We import the EV you choose as a VIP custom order, and we look after maintenance, repair, and full-body vehicle wrap &amp; window tint. We also offer car rental for Grab drivers, in partnership with Grab.</p>
       <div class="btn-row">
@@ -194,7 +63,7 @@
       </div>
     </div>
     <figure>
-      <picture><source type="image/avif" srcset="../img/vehicles-showroom-480.522f7441.avif 480w, ../img/vehicles-showroom-800.e317f0d9.avif 800w, ../img/vehicles-showroom-1280.d1ac8ae5.avif 1280w" sizes="(min-width:1440px) 648px, (min-width:1024px) calc(50vw - 72px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><source type="image/webp" srcset="../img/vehicles-showroom-480.3a262dce.webp 480w, ../img/vehicles-showroom-800.0f27773a.webp 800w, ../img/vehicles-showroom-1280.93ec528a.webp 1280w" sizes="(min-width:1440px) 648px, (min-width:1024px) calc(50vw - 72px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><img src="../img/vehicles-showroom.30930e23.jpg" width="1280" height="800" alt="Promotional showroom image with an Aion SUV" loading="lazy" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="../img/vehicles-showroom-480.522f7441.avif 480w, ../img/vehicles-showroom-800.e317f0d9.avif 800w, ../img/vehicles-showroom-1280.d1ac8ae5.avif 1280w" sizes="(min-width:1440px) 648px, (min-width:1024px) calc(50vw - 72px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><source type="image/webp" srcset="../img/vehicles-showroom-480.3a262dce.webp 480w, ../img/vehicles-showroom-800.0f27773a.webp 800w, ../img/vehicles-showroom-1280.93ec528a.webp 1280w" sizes="(min-width:1440px) 648px, (min-width:1024px) calc(50vw - 72px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><img src="../img/vehicles-showroom.30930e23.jpg" width="1280" height="800" alt="Promotional showroom image with an Aion SUV" fetchpriority="high"></picture>
     </figure>
   </div>
 </section>
