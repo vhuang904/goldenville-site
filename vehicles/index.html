@@ -7,9 +7,9 @@
 <meta name="description" content="Goldenville Vehicles is Davao’s EV-savvy dealer: EV import, maintenance, repair, and full-body vehicle wrap &amp; window tint.">
 <link rel="preload" href="../fonts/Archivo-normal-latin.e3a28ead.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/IBMPlexSans-normal-latin.e2291e84.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/avif" imagesrcset="../img/vehicles-showroom-480.522f7441.avif 480w, ../img/vehicles-showroom-800.e317f0d9.avif 800w, ../img/vehicles-showroom-1280.d1ac8ae5.avif 1280w" imagesizes="(min-width:1440px) 648px, (min-width:1024px) calc(50vw - 72px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)" fetchpriority="high">
+<link rel="preload" as="image" href="../media/vehicles-hero-poster.3b00d736.jpg" fetchpriority="high">
 <link rel="stylesheet" href="../fonts.2ae8121b.css">
-<link rel="stylesheet" href="../style.2798dd4f.css">
+<link rel="stylesheet" href="../style.699ee852.css">
 <link rel="canonical" href="https://goldenville.ph/vehicles/">
 <script>document.documentElement.classList.remove('no-js');</script>
 </head>
@@ -62,11 +62,27 @@
         <a class="btn" href="https://www.facebook.com/profile.php?id=61572942952167" target="_blank" rel="noopener"><svg class="fb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Contact Vehicles</a>
       </div>
     </div>
-    <figure>
-      <picture><source type="image/avif" srcset="../img/vehicles-showroom-480.522f7441.avif 480w, ../img/vehicles-showroom-800.e317f0d9.avif 800w, ../img/vehicles-showroom-1280.d1ac8ae5.avif 1280w" sizes="(min-width:1440px) 648px, (min-width:1024px) calc(50vw - 72px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><source type="image/webp" srcset="../img/vehicles-showroom-480.3a262dce.webp 480w, ../img/vehicles-showroom-800.0f27773a.webp 800w, ../img/vehicles-showroom-1280.93ec528a.webp 1280w" sizes="(min-width:1440px) 648px, (min-width:1024px) calc(50vw - 72px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><img src="../img/vehicles-showroom.30930e23.jpg" width="1280" height="800" alt="Promotional showroom image with an Aion SUV" fetchpriority="high"></picture>
-    </figure>
+    <div class="veh-video">
+      <video id="veh-video" autoplay muted loop playsinline preload="metadata" poster="../media/vehicles-hero-poster.3b00d736.jpg" width="1280" height="620" aria-label="Looping video of a white electric SUV driving on the road">
+        <source src="../media/vehicles-hero.18833ac7.mp4" type="video/mp4">
+      </video>
+      <button id="veh-video-toggle" class="hero-video-toggle" type="button" aria-controls="veh-video" aria-label="Pause video"><span class="vt-icon" aria-hidden="true"></span><span class="vt-text">Pause</span></button>
+    </div>
   </div>
-</section>
+</section><script>
+(function(){
+  var v=document.getElementById('veh-video'), b=document.getElementById('veh-video-toggle'); if(!v||!b) return;
+  var txt=b.querySelector('.vt-text'), rm=window.matchMedia('(prefers-reduced-motion: reduce)'), userPaused=rm.matches, auto=false;
+  if(rm.matches){ v.removeAttribute('autoplay'); v.pause(); }
+  function sync(){ var p=v.paused; b.setAttribute('aria-label',p?'Play video':'Pause video'); b.setAttribute('aria-pressed',p?'false':'true'); txt.textContent=p?'Play':'Pause'; b.classList.toggle('is-paused',p); }
+  v.addEventListener('play',sync); v.addEventListener('pause',sync);
+  b.addEventListener('click',function(){ if(v.paused){ userPaused=false; var r=v.play(); if(r&&r.catch) r.catch(sync); } else { userPaused=true; v.pause(); } sync(); });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ var on=es[0].isIntersecting;   /* pause off-screen (saves data and battery); resume unless the visitor paused it */
+    if(!on&&!v.paused){ auto=true; v.pause(); } else if(on&&auto&&!userPaused){ auto=false; var r=v.play(); if(r&&r.catch) r.catch(sync); } },{threshold:0.05}).observe(v); }
+  sync();
+})();
+</script>
+
 <section class="section soft" id="services">
   <div class="wrap">
     <h2 class="section-title">What we do</h2>
@@ -74,7 +90,7 @@
     <div class="grid-3 svc-cards">
       <article class="biz vehicles">
         <div class="biz-bar" aria-hidden="true"></div>
-        <figure><picture><source type="image/avif" srcset="../img/vehicles/services/card-ev-import-480.30aaae42.avif 480w, ../img/vehicles/services/card-ev-import-800.4e44e7bd.avif 800w, ../img/vehicles/services/card-ev-import-960.5cb6e663.avif 960w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.34vw - 58.7px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><source type="image/webp" srcset="../img/vehicles/services/card-ev-import-480.31114eec.webp 480w, ../img/vehicles/services/card-ev-import-800.a54024fc.webp 800w, ../img/vehicles/services/card-ev-import-960.2b50af57.webp 960w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.34vw - 58.7px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><img src="../img/vehicles/services/card-ev-import.83fc9293.jpg" width="960" height="600" alt="Goldenville Vehicles showroom poster with EVs and the service bay" loading="lazy" decoding="async"></picture></figure>
+        <figure><picture><source type="image/avif" srcset="../img/vehicles/services/card-ev-import-480.30aaae42.avif 480w, ../img/vehicles/services/card-ev-import-800.4e44e7bd.avif 800w, ../img/vehicles/services/card-ev-import-960.5cb6e663.avif 960w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.34vw - 58.7px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><source type="image/webp" srcset="../img/vehicles/services/card-ev-import-480.31114eec.webp 480w, ../img/vehicles/services/card-ev-import-800.a54024fc.webp 800w, ../img/vehicles/services/card-ev-import-960.2b50af57.webp 960w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.34vw - 58.7px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><img src="../img/vehicles/services/card-ev-import.83fc9293.jpg" width="960" height="600" alt="Goldenville Vehicles showroom poster with EVs and the service bay" decoding="async"></picture></figure>
         <div class="biz-body">
           <h3><a class="card-link" href="../vehicles/ev-import/">EV Import</a></h3>
           <p>VIP custom order: tell us the EV you want, and we'll source it for you.</p>
@@ -83,7 +99,7 @@
       </article>
       <article class="biz vehicles">
         <div class="biz-bar" aria-hidden="true"></div>
-        <figure><picture><source type="image/avif" srcset="../img/vehicles/services/card-repair-480.fff97f85.avif 480w, ../img/vehicles/services/card-repair-800.f58877ce.avif 800w, ../img/vehicles/services/card-repair-960.2f437790.avif 960w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.33vw - 58.65px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><source type="image/webp" srcset="../img/vehicles/services/card-repair-480.2bcd2d1d.webp 480w, ../img/vehicles/services/card-repair-800.49aff7be.webp 800w, ../img/vehicles/services/card-repair-960.6b5e60da.webp 960w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.33vw - 58.65px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><img src="../img/vehicles/services/card-repair.9b6b5b79.jpg" width="960" height="600" alt="Car repair and maintenance poster" loading="lazy" decoding="async"></picture></figure>
+        <figure><picture><source type="image/avif" srcset="../img/vehicles/services/card-repair-480.fff97f85.avif 480w, ../img/vehicles/services/card-repair-800.f58877ce.avif 800w, ../img/vehicles/services/card-repair-960.2f437790.avif 960w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.33vw - 58.65px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><source type="image/webp" srcset="../img/vehicles/services/card-repair-480.2bcd2d1d.webp 480w, ../img/vehicles/services/card-repair-800.49aff7be.webp 800w, ../img/vehicles/services/card-repair-960.6b5e60da.webp 960w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.33vw - 58.65px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><img src="../img/vehicles/services/card-repair.9b6b5b79.jpg" width="960" height="600" alt="Car repair and maintenance poster" decoding="async"></picture></figure>
         <div class="biz-body">
           <h3><a class="card-link" href="../vehicles/repair-maintenance/">Repair &amp; Maintenance</a></h3>
           <p>Car repair and maintenance for all types of vehicles: electric, gas, or diesel.</p>
@@ -92,7 +108,7 @@
       </article>
       <article class="biz vehicles">
         <div class="biz-bar" aria-hidden="true"></div>
-        <figure><picture><source type="image/avif" srcset="../img/vehicles/services/card-wrap-480.1d702804.avif 480w, ../img/vehicles/services/card-wrap-800.53789f65.avif 800w, ../img/vehicles/services/card-wrap-960.2c719a9f.avif 960w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.34vw - 58.7px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><source type="image/webp" srcset="../img/vehicles/services/card-wrap-480.b56527ad.webp 480w, ../img/vehicles/services/card-wrap-800.bb4ce54f.webp 800w, ../img/vehicles/services/card-wrap-960.7686e7c7.webp 960w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.34vw - 58.7px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><img src="../img/vehicles/services/card-wrap.79b7344d.jpg" width="960" height="600" alt="Our Services poster with technicians at work" loading="lazy" decoding="async"></picture></figure>
+        <figure><picture><source type="image/avif" srcset="../img/vehicles/services/card-wrap-480.1d702804.avif 480w, ../img/vehicles/services/card-wrap-800.53789f65.avif 800w, ../img/vehicles/services/card-wrap-960.2c719a9f.avif 960w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.34vw - 58.7px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><source type="image/webp" srcset="../img/vehicles/services/card-wrap-480.b56527ad.webp 480w, ../img/vehicles/services/card-wrap-800.bb4ce54f.webp 800w, ../img/vehicles/services/card-wrap-960.7686e7c7.webp 960w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.34vw - 58.7px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><img src="../img/vehicles/services/card-wrap.79b7344d.jpg" width="960" height="600" alt="Our Services poster with technicians at work" decoding="async"></picture></figure>
         <div class="biz-body">
           <h3><a class="card-link" href="../vehicles/wrap-tint-ppf/">Wrap, Tint &amp; PPF</a></h3>
           <p>Full-body vehicle wrap, window tint, paint protection film, detailing, and more.</p>

@@ -531,20 +531,15 @@ picture{ display:contents; }
 .foot :focus-visible{ outline-color:var(--color-gold); }
 
 /* =====================================================================
-   v5.9: Home hero with a looping car video (two columns on desktop, stacked on phones)
+   v5.10: /vehicles/ page-head with the looping car video (replaces the static showroom photo)
    ===================================================================== */
-.hero-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:var(--space-32); align-items:center; }
-.hero-video{ position:relative; z-index:1; border-radius:16px; overflow:hidden; background:#0B1030; aspect-ratio:1280/620;
-  box-shadow:0 0 0 2px rgba(255,255,255,.6), 0 22px 44px rgba(4,36,16,.4); }
-.hero-video video{ display:block; width:100%; height:100%; object-fit:cover; }
-.hero-video-toggle{ position:absolute; right:12px; bottom:12px; min-height:44px; padding:0 16px 0 14px; display:inline-flex; align-items:center; gap:10px; cursor:pointer;
+.veh-video{ position:relative; min-width:0; border-radius:16px; overflow:hidden; background:#0B1030; aspect-ratio:1280/620;
+  box-shadow:0 0 0 2px rgba(26,40,112,.22), 0 18px 38px rgba(26,40,112,.2); }
+.veh-video video{ display:block; width:100%; height:100%; object-fit:cover; }
+.veh-video .hero-video-toggle{ position:absolute; right:12px; bottom:12px; min-height:44px; padding:0 16px 0 14px; display:inline-flex; align-items:center; gap:10px; cursor:pointer;
   font-family:var(--font-ui); font-weight:700; font-stretch:112%; text-transform:uppercase; letter-spacing:.1em; font-size:13px; line-height:1;
   color:#fff; background:rgba(8,12,40,.84); border:1.5px solid rgba(255,255,255,.75); border-radius:999px; }
-.hero-video-toggle:hover{ background:rgba(8,12,40,.96); border-color:#fff; }
-.hero .hero-video-toggle:focus-visible{ outline:3px solid #fff; outline-offset:3px; box-shadow:0 0 0 7px rgba(8,12,40,.85); }
+.veh-video .hero-video-toggle:hover{ background:rgba(8,12,40,.96); border-color:#fff; }
+.veh-video .hero-video-toggle:focus-visible{ outline:3px solid var(--color-navy); outline-offset:3px; box-shadow:0 0 0 6px #fff; }
 .vt-icon{ width:12px; height:14px; flex:none; border-left:4px solid #fff; border-right:4px solid #fff; box-sizing:border-box; }       /* pause bars */
 .is-paused .vt-icon{ border:0; width:0; height:0; border-style:solid; border-width:7px 0 7px 12px; border-color:transparent transparent transparent #fff; } /* play triangle */
-@media (min-width:1024px){
-  .hero-grid{ grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:56px; }
-  .hero h1{ font-size:clamp(48px,5.6vw,84px); }
-}

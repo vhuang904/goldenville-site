@@ -7,9 +7,8 @@
 <meta name="description" content="Goldenville Development and Resources Corp is a homegrown Davao enterprise. From our roots in Davao, we help people live better lives.">
 <link rel="preload" href="fonts/Archivo-normal-latin.e3a28ead.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/IBMPlexSans-normal-latin.e2291e84.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="media/home-hero-poster.3b00d736.jpg" fetchpriority="high">
 <link rel="stylesheet" href="fonts.2ae8121b.css">
-<link rel="stylesheet" href="style.2798dd4f.css">
+<link rel="stylesheet" href="style.699ee852.css">
 <script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body>
@@ -40,33 +39,14 @@
 <main id="main">
 <section class="hero">
   <img src="img/apo-contours.4bad0cc7.svg" class="apo" alt="" width="900" height="700" fetchpriority="high">
-  <div class="wrap hero-grid">
+  <div class="wrap">
     <div class="hero-text">
       <h1>From Davao,<br>For Davao.</h1>
       <p class="lead">From our roots in Davao, we help people live better lives.</p>
       <p class="positioning">A homegrown Davao enterprise, Goldenville is rooted in the city we serve. From those roots, we help people live better lives — and Vehicles, Heavy Equipment, and Concrete are how that purpose takes shape.</p>
     </div>
-    <div class="hero-video">
-      <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="media/home-hero-poster.3b00d736.jpg" width="1280" height="620" aria-label="Looping video of a white electric SUV driving on the road">
-        <source src="media/home-hero.18833ac7.mp4" type="video/mp4">
-      </video>
-      <button id="hero-video-toggle" class="hero-video-toggle" type="button" aria-controls="hero-video" aria-label="Pause video"><span class="vt-icon" aria-hidden="true"></span><span class="vt-text">Pause</span></button>
-    </div>
   </div>
 </section>
-<script>
-(function(){
-  var v=document.getElementById('hero-video'), b=document.getElementById('hero-video-toggle'); if(!v||!b) return;
-  var txt=b.querySelector('.vt-text'), rm=window.matchMedia('(prefers-reduced-motion: reduce)'), userPaused=rm.matches, auto=false;
-  if(rm.matches){ v.removeAttribute('autoplay'); v.pause(); }
-  function sync(){ var p=v.paused; b.setAttribute('aria-label',p?'Play video':'Pause video'); b.setAttribute('aria-pressed',p?'false':'true'); txt.textContent=p?'Play':'Pause'; b.classList.toggle('is-paused',p); }
-  v.addEventListener('play',sync); v.addEventListener('pause',sync);
-  b.addEventListener('click',function(){ if(v.paused){ userPaused=false; var r=v.play(); if(r&&r.catch) r.catch(sync); } else { userPaused=true; v.pause(); } sync(); });
-  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ var on=es[0].isIntersecting;   /* pause off-screen (saves data and battery); resume unless the visitor paused it */
-    if(!on&&!v.paused){ auto=true; v.pause(); } else if(on&&auto&&!userPaused){ auto=false; var r=v.play(); if(r&&r.catch) r.catch(sync); } },{threshold:0.05}).observe(v); }
-  sync();
-})();
-</script>
 
 <section id="businesses" class="section soft">
   <div class="wrap">
@@ -75,7 +55,7 @@
       <article class="biz vehicles">
         <div class="biz-bar" aria-hidden="true"></div>
         <figure>
-          <picture><source type="image/avif" srcset="img/vehicles-showroom-480.522f7441.avif 480w, img/vehicles-showroom-800.e317f0d9.avif 800w, img/vehicles-showroom-1280.d1ac8ae5.avif 1280w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.34vw - 58.7px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><source type="image/webp" srcset="img/vehicles-showroom-480.3a262dce.webp 480w, img/vehicles-showroom-800.0f27773a.webp 800w, img/vehicles-showroom-1280.93ec528a.webp 1280w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.34vw - 58.7px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><img src="img/vehicles-showroom.30930e23.jpg" width="1280" height="800" alt="Promotional showroom image with an Aion SUV" decoding="async"></picture>
+          <picture><source type="image/avif" srcset="img/vehicles-showroom-480.522f7441.avif 480w, img/vehicles-showroom-800.e317f0d9.avif 800w, img/vehicles-showroom-1280.d1ac8ae5.avif 1280w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.34vw - 58.7px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><source type="image/webp" srcset="img/vehicles-showroom-480.3a262dce.webp 480w, img/vehicles-showroom-800.0f27773a.webp 800w, img/vehicles-showroom-1280.93ec528a.webp 1280w" sizes="(min-width:1440px) 421px, (min-width:1024px) calc(33.34vw - 58.7px), (min-width:601px) calc(100vw - 64px), calc(100vw - 36px)"><img src="img/vehicles-showroom.30930e23.jpg" width="1280" height="800" alt="Promotional showroom image with an Aion SUV" fetchpriority="high"></picture>
         </figure>
         <div class="biz-body">
           <h3>Vehicles</h3>
