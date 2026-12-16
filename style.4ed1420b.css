@@ -543,3 +543,92 @@ picture{ display:contents; }
 .veh-video .hero-video-toggle:focus-visible{ outline:3px solid var(--color-navy); outline-offset:3px; box-shadow:0 0 0 6px #fff; }
 .vt-icon{ width:12px; height:14px; flex:none; border-left:4px solid #fff; border-right:4px solid #fff; box-sizing:border-box; }       /* pause bars */
 .is-paused .vt-icon{ border:0; width:0; height:0; border-style:solid; border-width:7px 0 7px 12px; border-color:transparent transparent transparent #fff; } /* play triangle */
+
+/* =====================================================================
+   v5.11: group home / — auto-rotating photo carousel + image-led category tiles
+   ===================================================================== */
+.home-hero{ background:#0B1030; }
+.hc{ position:relative; overflow:hidden; aspect-ratio:4/3; background:#0B1030; isolation:isolate; }
+.hc-track, .hc-slide{ position:absolute; inset:0; }
+.hc-slide{ opacity:0; transition:opacity .8s ease; }
+.hc-slide.is-active{ opacity:1; }
+.hc-slide picture, .hc-slide img{ display:block; width:100%; height:100%; }
+.hc-slide img{ object-fit:cover; object-position:50% 50%; }
+.hc-slide:nth-child(1) img{ object-position:58% 50%; }
+.hc-shade{ position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(to top, rgba(8,12,40,.82) 0%, rgba(8,12,40,.55) 26%, rgba(8,12,40,.12) 52%, rgba(8,12,40,0) 70%); }
+.hc-caption{ position:absolute; left:0; right:0; bottom:0; z-index:2; pointer-events:none; padding-bottom:84px; }
+.hc-text{ max-width:720px; }
+.hc h1{ margin:0 0 12px; color:#fff; text-shadow:0 2px 18px rgba(8,12,40,.55); font-size:clamp(38px,5.2vw,76px); }
+.hc .lead{ margin:0; color:#fff; text-shadow:0 1px 12px rgba(8,12,40,.6); }
+.hc-controls{ position:absolute; right:var(--pad-x); bottom:16px; z-index:3; display:flex; align-items:center; gap:8px; }
+.hc-controls[hidden]{ display:none; }
+.hc-btn{ width:44px; height:44px; padding:0; border-radius:50%; border:1.5px solid rgba(255,255,255,.8); background:rgba(8,12,40,.72);
+  color:#fff; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
+.hc-btn:hover{ background:rgba(8,12,40,.94); border-color:#fff; }
+.hc-btn svg{ width:22px; height:22px; fill:none; stroke:#fff; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.hc-btn.hc-play svg{ fill:#fff; stroke:none; width:20px; height:20px; }
+.hc-play .hc-ic-play{ display:none; }
+.hc-play[aria-pressed="true"] .hc-ic-play{ display:block; }
+.hc-play[aria-pressed="true"] .hc-ic-pause{ display:none; }
+.hc-play[hidden]{ display:none; }
+.hc-dots{ display:flex; align-items:center; gap:2px; padding:0 4px; border-radius:999px; background:rgba(8,12,40,.55); }
+.hc-dot{ width:32px; height:44px; padding:0; border:0; background:transparent; cursor:pointer; position:relative; }
+.hc-dot::before{ content:""; position:absolute; left:50%; top:50%; width:11px; height:11px; margin:-5.5px 0 0 -5.5px; border-radius:50%;
+  background:rgba(255,255,255,.6); border:1.5px solid #fff; box-sizing:border-box; transition:background .2s, transform .2s; }
+.hc-dot[aria-current="true"]::before{ background:var(--color-gold); border-color:var(--color-gold); transform:scale(1.25); }
+.hc :focus-visible{ outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 0 5px var(--color-navy); }
+@media (prefers-reduced-motion: reduce){ .hc-slide{ transition:none; } }
+@media (max-width:600px){
+  .hc-caption{ padding-bottom:76px; }
+  .hc h1{ margin-bottom:8px; }
+}
+@media (min-width:601px){
+  .hc{ aspect-ratio:16/9; }
+  .hc-caption{ padding-bottom:92px; }
+}
+@media (min-width:1024px){
+  .hc{ aspect-ratio:12/5; max-height:640px; }
+  .hc-caption{ padding-bottom:40px; }
+  .hc-controls{ bottom:28px; }
+  .hc-text{ max-width:none; }
+  .hc-caption{ padding-bottom:44px; }
+}
+
+/* category tiles */
+.cat-grid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.cat-grid > li{ min-width:0; }
+.cat{ display:block; height:100%; background:var(--color-white); color:var(--color-navy); text-decoration:none;
+  border-radius:var(--radius); overflow:hidden; box-shadow:0 1px 0 rgba(26,40,112,.08), 0 6px 18px rgba(26,40,112,.08); }
+.cat img{ width:100%; aspect-ratio:16/10; object-fit:cover; }
+.cat-label{ display:block; padding:12px 12px 14px; font-family:var(--font-display); font-weight:700; font-stretch:112%;
+  font-size:clamp(16px,1.4vw,21px); line-height:1.2; color:var(--color-navy); border-top:3px solid var(--color-gold); }
+a.cat:hover .cat-label{ color:var(--color-green); text-decoration:underline; text-underline-offset:3px; }
+.cat:focus-visible{ outline:3px solid var(--color-navy); outline-offset:3px; }
+@media (min-width:601px){ .cat-grid{ grid-template-columns:repeat(3,1fr); gap:var(--gap); } .cat-label{ padding:14px 18px 16px; } }
+@media (min-width:1024px){ .cat-grid{ gap:var(--gap); } }
+
+/* =====================================================================
+   v5.12: group home / — 5-photo carousel (crops) + three image-led business entries
+   ===================================================================== */
+.hc-slide:nth-child(1) img{ object-position:50% 50%; }
+.hc-slide:nth-child(3) img{ object-position:58% 50%; }
+.hc-slide:nth-child(4) img{ object-position:62% 50%; }
+.hc-slide:nth-child(5) img{ object-position:50% 55%; }
+@media (max-width:600px){
+  .hc-slide:nth-child(1) img{ object-position:62% 50%; }
+  .hc-slide:nth-child(2) img{ object-position:40% 50%; }
+  .hc-slide:nth-child(4) img{ object-position:75% 50%; }
+}
+
+/* =====================================================================
+   v5.13: group home / — "Our businesses" restored to the v5.10 three business cards
+   (markup copied from v5.10; card styles are the unchanged v5.7/v5.8 rules above).
+   Carousel unchanged from v5.12.
+   =====================================================================
+
+/* =====================================================================
+   v5.14: group home / — carousel slide 6 (vehicles-bridge-sunset.jpg, 1280x620 video still,
+   white car seen from behind on a bridge at sunset). Centred crop, same object-fit: cover as other slides.
+   ===================================================================== */
+.hc-slide:nth-child(6) img{ object-position:50% 50%; }
